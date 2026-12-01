@@ -1,0 +1,6 @@
+{
+    "selected_model": "CatBoost",
+    "optimal_threshold": 0.62,
+    "calibration_method": "none",
+    "selection_metric": "F1 Score"
+}
