@@ -1,21 +1,25 @@
-# CREDISENSE
-### Credit Risk Analytics & Default Prediction
+# CREDISENSE | Credit Risk Analytics & Default Prediction
 
-**An End-to-End Machine Learning Platform for Intelligent Credit Card Default Risk Assessment**
+### An End-to-End Machine Learning Platform for Intelligent Credit Card Default Risk Assessment
+
+**Understand Risk. Make Smarter Decisions.**
 
 [**Live Demo – Launch CREDISENSE**](https://credisense-credit-risk.streamlit.app/) · [GitHub Repository](https://github.com/anshulagg2730/CREDISENSE-Credit-Risk-Analytics-and-Default-Prediction)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-CatBoost-orange) ![Framework](https://img.shields.io/badge/Framework-Streamlit-red) ![Status](https://img.shields.io/badge/Status-Deployed-success)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-CatBoost-orange)
+![Framework](https://img.shields.io/badge/Framework-Streamlit-red)
+![Status](https://img.shields.io/badge/Status-Deployed-success)
 
 ---
 
 ## 1. Project Overview
 
-**CREDISENSE** is a machine learning-powered web application designed to predict the probability of credit card default and provide meaningful insights into customer credit risk.
+**CREDISENSE** is a machine learning-powered web application designed to predict credit card default probability and provide meaningful insights into customer credit risk.
 
-The application uses a trained CatBoost classification pipeline to analyze customer financial and repayment information, estimate default probabilities, and categorize customers into different risk levels.
+The application uses a trained CatBoost classification pipeline to analyze customer financial information, repayment history, and billing patterns to estimate default probabilities and categorize customers into different risk levels.
 
-It combines data preprocessing, feature engineering, model evaluation, threshold optimization, and interactive visualization in one platform.
+CREDISENSE integrates data preprocessing, feature engineering, model evaluation, threshold optimization, interactive visualization, and downloadable assessment reports into one platform.
 
 **Project Objective:** To demonstrate how machine learning can support data-driven credit risk analysis and help understand customer repayment behaviour.
 
@@ -23,21 +27,43 @@ It combines data preprocessing, feature engineering, model evaluation, threshold
 
 - **Credit Default Prediction:** Estimates the probability of a customer defaulting on credit card payments.
 - **Customer Risk Assessment:** Categorizes customers into Low, Medium, and High risk levels.
-- **CatBoost Model:** Uses a trained and serialized machine learning pipeline.
-- **Interactive Dashboard:** Provides an easy-to-use Streamlit interface.
-- **Model Comparison:** Displays the evaluation and comparison of multiple ML algorithms.
-- **Feature Importance:** Highlights variables that influence model predictions.
+- **CatBoost Classification:** Uses a trained and serialized machine learning pipeline.
+- **Interactive Dashboard:** Provides a clean and user-friendly Streamlit interface.
+- **Bilingual Interface:** Supports English and Hindi language selection.
+- **Model Comparison:** Displays evaluation and comparison results of multiple machine learning algorithms.
+- **Feature Intelligence:** Visualizes feature importance values from the trained model.
 - **Threshold Optimization:** Uses a saved classification threshold of 0.62.
-- **CSV Export:** Supports downloading customer assessment results.
+- **PDF Risk Report:** Allows users to download a customer assessment report containing prediction details and risk information.
+- **CSV Export:** Supports downloading customer assessment information.
+- **Help & User Guide:** Provides instructions for customer assessment, understanding predictions, reports, and model information.
 
 ## 3. Application Modules
 
 | Module | Description |
 |---|---|
-| Overview | Displays project information, model status, and key application details. |
-| Customer Assessment | Accepts customer information and generates default risk predictions. |
+| Overview | Displays project introduction, model status, key metrics, and workspace navigation. |
+| Customer Assessment | Accepts customer profile, repayment history, billing, and payment information to generate risk predictions. |
 | Model Insights | Presents model comparison and threshold evaluation results. |
 | Feature Intelligence | Displays feature importance and influential model variables. |
+| Help & User Guide | Explains application usage, prediction interpretation, risk categories, and report downloads. |
+
+### Customer Assessment & Reporting
+
+Users can enter customer financial information and repayment details to generate a risk assessment.
+
+After a successful assessment, the application displays:
+- Estimated default probability
+- Predicted class (Default / No Default)
+- Customer risk category
+- Configured decision threshold
+
+Users can also download assessment information as a CSV file and generate a PDF risk report.
+
+### Bilingual User Interface
+
+CREDISENSE provides English and Hindi language options to improve accessibility and usability.
+
+Users can switch between the supported languages through the language selector without changing the underlying machine learning model or prediction calculations.
 
 ## 4. Machine Learning Workflow
 
@@ -50,7 +76,8 @@ The project follows an end-to-end machine learning workflow:
 5. Model evaluation using classification metrics.
 6. Decision threshold selection.
 7. Model serialization and configuration saving.
-8. Deployment using Streamlit Community Cloud.
+8. Integration with the Streamlit application.
+9. Deployment using Streamlit Community Cloud.
 
 ### Algorithms Evaluated
 
@@ -73,6 +100,8 @@ The project follows an end-to-end machine learning workflow:
 The deployed application uses a trained **CatBoost classification pipeline**.
 
 The serialized pipeline is loaded using Joblib and retains the preprocessing and prediction components required to process customer inputs consistently.
+
+The application uses the saved model rather than retraining it during normal usage.
 
 ## 5. Feature Engineering
 
@@ -124,6 +153,7 @@ The binary classification rule is:
 | Model Persistence | Joblib |
 | Web Framework | Streamlit |
 | Development Environment | Google Colab |
+| Notebook Format | Jupyter Notebook (`.ipynb`) |
 | Version Control | Git, GitHub |
 | Deployment | Streamlit Community Cloud |
 
@@ -133,9 +163,13 @@ The binary classification rule is:
 CREDISENSE/
 │
 ├── app.py
+├── Credit_Card_Default_Risk_Prediction_CREDISENSE_Project.ipynb
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
+├── .streamlit/
+│   └── config.toml
 │
 ├── final_catboost_model.joblib
 ├── catboost_config.json
@@ -149,13 +183,16 @@ CREDISENSE/
 
 | File | Purpose |
 |---|---|
-| `app.py` | Main Streamlit application |
+| `app.py` | Main Streamlit application, user interface, and prediction workflow |
+| `Credit_Card_Default_Risk_Prediction_CREDISENSE_Project.ipynb` | Google Colab notebook containing the credit risk model development, training, and evaluation workflow |
 | `final_catboost_model.joblib` | Trained CatBoost pipeline |
-| `catboost_config.json` | Saved model configuration and threshold |
+| `catboost_config.json` | Saved model configuration and decision threshold |
 | `advanced_model_comparison.csv` | Model comparison results |
 | `catboost_feature_importance.csv` | Feature importance values |
 | `optimized_threshold_comparison.csv` | Threshold evaluation results |
 | `requirements.txt` | Project dependencies |
+| `.streamlit/config.toml` | Streamlit application configuration |
+| `.gitignore` | Specifies files and folders excluded from Git tracking |
 
 ## 9. Run the Project Locally
 
@@ -218,7 +255,7 @@ CREDISENSE is deployed using **Streamlit Community Cloud** and connected to its 
 
 ## 11. Testing & Validation
 
-The deployed application was tested using two sample customer profiles.
+The deployed application was tested using sample customer profiles.
 
 | Test Case | Predicted Probability | Risk Category | Prediction |
 |---|---:|---|---|
@@ -237,14 +274,25 @@ The deployed application preserves the original trained model and its configurat
 - Does not apply additional probability calibration.
 - Loads the trained model using Joblib.
 - Does not retrain the model during normal application usage.
+- Language selection does not change model calculations or prediction logic.
 
-## 13. Disclaimer
+## 13. Future Enhancements
+
+Potential future improvements for CREDISENSE include:
+
+- Batch prediction for multiple customer records.
+- Explainable AI using SHAP values.
+- Customer assessment history.
+- Advanced downloadable analytics reports.
+- Additional interactive model monitoring features.
+
+## 14. Disclaimer
 
 CREDISENSE is an educational and analytical machine learning project developed for learning and demonstration purposes.
 
 Its predictions are model-generated estimates and should not be treated as professional financial advice or used as the sole basis for real-world lending or credit approval decisions.
 
-## 14. Project Developer
+## 15. Project Developer
 
 **Anshul Aggarwal**
 
@@ -262,6 +310,7 @@ Specialization: Artificial Intelligence & Machine Learning
 ---
 
 ### CREDISENSE
+
 *Understand Risk. Make Smarter Decisions.*
 
 Built with Python, Machine Learning & Streamlit.
