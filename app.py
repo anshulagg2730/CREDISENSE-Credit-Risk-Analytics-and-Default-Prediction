@@ -77,6 +77,12 @@ HI_TEXT = {
     "Powered by Python · CatBoost · Streamlit": "Python · CatBoost · Streamlit द्वारा संचालित",
     "WORKSPACE": "कार्य क्षेत्र", "Language / भाषा": "भाषा / Language",
     "Overview": "मुख्य पृष्ठ", "CATBOOST MODEL LOADED": "CATBOOST मॉडल लोड है",
+    "QUICK ACTIONS": "त्वरित विकल्प", "Model Performance": "मॉडल प्रदर्शन",
+    "Project Documentation": "प्रोजेक्ट दस्तावेज़", "Share App Link": "ऐप लिंक साझा करें",
+    "About & Future Roadmap": "परिचय और भविष्य की योजना",
+    "CREDISENSE is a credit-risk decision-support demonstration powered by a saved CatBoost pipeline.": "CREDISENSE, सहेजे गए CatBoost मॉडल पर आधारित क्रेडिट जोखिम निर्णय-सहायता प्लेटफ़ॉर्म है।",
+    "Planned enhancements": "आगामी सुधार", "Batch customer assessment": "एक साथ कई ग्राहकों का मूल्यांकन",
+    "Downloadable PDF reports": "डाउनलोड करने योग्य PDF रिपोर्ट", "Explainable AI insights": "Explainable AI विश्लेषण",
 }
 
 def tx(value):
@@ -194,6 +200,47 @@ div[data-testid="stForm"]{background:white;border:1px solid var(--line);border-r
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{color:#d8e9fb!important}
 [data-testid="stSlider"] [role="slider"]{background:#16a6c1!important;border-color:#16a6c1!important}
 [data-testid="stProgressBar"] > div > div{background:linear-gradient(90deg,#1765c8,#24c6dc)!important}
+
+/* Force the original light CREDISENSE controls, including BaseWeb inner layers. */
+div[data-baseweb="select"] > div,
+div[data-baseweb="select"] > div > div,
+div[data-baseweb="input"] > div,
+div[data-baseweb="input"] > div > div,
+div[data-baseweb="textarea"] > div{
+    background:#ffffff!important;
+    color:#142642!important;
+    border-color:#cddded!important;
+    border-radius:10px!important;
+}
+div[data-baseweb="select"] [data-testid="stMarkdownContainer"],
+div[data-baseweb="select"] span,
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea{
+    color:#142642!important;
+    -webkit-text-fill-color:#142642!important;
+}
+[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] div[data-baseweb="select"] > div > div{
+    background:#f5faff!important;
+    color:#142642!important;
+    border-color:#8bcfe0!important;
+}
+[data-testid="stSidebar"] div[data-baseweb="select"] span,
+[data-testid="stSidebar"] div[data-baseweb="select"] input{
+    color:#142642!important;
+    -webkit-text-fill-color:#142642!important;
+}
+[data-baseweb="popover"] [role="option"]{color:#142642!important;background:#ffffff!important}
+[data-baseweb="popover"] [role="option"]:hover{background:#eaf5ff!important}
+
+/* Streamlit Cloud toolbar is platform-owned. Keep its three-dot menu only;
+   provide CREDISENSE-specific actions inside the app sidebar instead. */
+header [data-testid="stToolbar"] [data-testid="stToolbarActions"] > div:not(:last-child){display:none!important}
+header [data-testid="stToolbar"] button[title*="GitHub"],
+header [data-testid="stToolbar"] button[aria-label*="GitHub"],
+header [data-testid="stToolbar"] button[title*="Edit"],
+header [data-testid="stToolbar"] button[aria-label*="Edit"]{display:none!important}
+.quick-action-note{font-size:11px;color:#a9bdd8;line-height:1.45;margin-top:4px}
 </style>
 """, unsafe_allow_html=True)
 
@@ -241,6 +288,25 @@ with st.sidebar:
     st.markdown("---")
     st.caption("Empowering Smarter Financial Futures.")
     st.caption("Python · CatBoost · Streamlit")
+    st.markdown("---")
+    st.markdown(f"**{tx('QUICK ACTIONS')}**")
+    st.button(
+        tx("Model Performance"), key="quick_model_performance", use_container_width=True,
+        on_click=navigate_to, args=("Model Insights",)
+    )
+    st.link_button(
+        tx("Project Documentation"),
+        "https://github.com/anshulagg2730/CREDISENSE-Credit-Risk-Analytics-and-Default-Prediction#readme",
+        use_container_width=True
+    )
+    with st.expander(tx("Share App Link")):
+        st.code("https://credisense-credit-risk.streamlit.app/", language=None)
+    with st.expander(tx("About & Future Roadmap")):
+        st.caption(tx("CREDISENSE is a credit-risk decision-support demonstration powered by a saved CatBoost pipeline."))
+        st.markdown("**" + tx("Planned enhancements") + "**")
+        st.caption("• " + tx("Batch customer assessment"))
+        st.caption("• " + tx("Downloadable PDF reports"))
+        st.caption("• " + tx("Explainable AI insights"))
 
 # Persistent in-page navigation: every inner page gets a clear way home.
 if page != "Overview":
