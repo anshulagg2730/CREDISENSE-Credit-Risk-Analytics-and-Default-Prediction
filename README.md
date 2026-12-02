@@ -6,10 +6,7 @@
 
 [**Live Demo – Launch CREDISENSE**](https://credisense-credit-risk.streamlit.app/) · [GitHub Repository](https://github.com/anshulagg2730/CREDISENSE-Credit-Risk-Analytics-and-Default-Prediction)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-CatBoost-orange)
-![Framework](https://img.shields.io/badge/Framework-Streamlit-red)
-![Status](https://img.shields.io/badge/Status-Deployed-success)
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](https://www.python.org/) [![Machine Learning](https://img.shields.io/badge/Machine%20Learning-CatBoost-orange)](https://catboost.ai/) [![Framework](https://img.shields.io/badge/Framework-Streamlit-red)](https://streamlit.io/) [![Status](https://img.shields.io/badge/Status-Deployed-success)](https://credisense-credit-risk.streamlit.app/)
 
 ---
 
@@ -39,7 +36,7 @@ CREDISENSE integrates data preprocessing, feature engineering, model evaluation,
 
 ## 3. Application Modules
 
-| Module | Description |
+| **Module** | **Description** |
 |---|---|
 | Overview | Displays project introduction, model status, key metrics, and workspace navigation. |
 | Customer Assessment | Accepts customer profile, repayment history, billing, and payment information to generate risk predictions. |
@@ -52,6 +49,7 @@ CREDISENSE integrates data preprocessing, feature engineering, model evaluation,
 Users can enter customer financial information and repayment details to generate a risk assessment.
 
 After a successful assessment, the application displays:
+
 - Estimated default probability
 - Predicted class (Default / No Default)
 - Customer risk category
@@ -109,7 +107,7 @@ The application uses **30 input features**, consisting of 23 original customer a
 
 The engineered features are derived from six months of billing and repayment information.
 
-| Engineered Feature | Description |
+| **Engineered Feature** | **Description** |
 |---|---|
 | `AVG_BILL_AMT` | Average bill amount across six months |
 | `AVG_PAYMENT_AMT` | Average payment amount across six months |
@@ -125,7 +123,7 @@ These features help capture customer billing patterns and repayment behaviour.
 
 CREDISENSE presents predicted default probability through three risk categories.
 
-| Default Probability | Risk Category |
+| **Default Probability** | **Risk Category** |
 |---|---|
 | Below 20% | Low Risk |
 | 20% to below 35% | Medium Risk |
@@ -144,7 +142,7 @@ The binary classification rule is:
 
 ## 7. Technology Stack
 
-| Category | Technologies |
+| **Category** | **Technologies** |
 |---|---|
 | Programming Language | Python |
 | Machine Learning | CatBoost, Scikit-learn |
@@ -164,9 +162,12 @@ CREDISENSE/
 │
 ├── app.py
 ├── Credit_Card_Default_Risk_Prediction_CREDISENSE_Project.ipynb
+├── default+of+credit+card+clients.zip
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
+├── .devcontainer/
 │
 ├── .streamlit/
 │   └── config.toml
@@ -181,10 +182,11 @@ CREDISENSE/
 
 ### Important Files
 
-| File | Purpose |
+| **File** | **Purpose** |
 |---|---|
 | `app.py` | Main Streamlit application, user interface, and prediction workflow |
 | `Credit_Card_Default_Risk_Prediction_CREDISENSE_Project.ipynb` | Google Colab notebook containing the credit risk model development, training, and evaluation workflow |
+| `default+of+credit+card+clients.zip` | Original UCI Credit Card Default Clients dataset used for model development |
 | `final_catboost_model.joblib` | Trained CatBoost pipeline |
 | `catboost_config.json` | Saved model configuration and decision threshold |
 | `advanced_model_comparison.csv` | Model comparison results |
@@ -193,6 +195,24 @@ CREDISENSE/
 | `requirements.txt` | Project dependencies |
 | `.streamlit/config.toml` | Streamlit application configuration |
 | `.gitignore` | Specifies files and folders excluded from Git tracking |
+
+### Dataset Source & Attribution
+
+**Dataset:** Default of Credit Card Clients
+
+**Source:** UCI Machine Learning Repository
+
+**Original Researcher:** I-Cheng Yeh
+
+**Dataset DOI:** [https://doi.org/10.24432/C55S3H](https://doi.org/10.24432/C55S3H)
+
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The original dataset is included in this repository as `default+of+credit+card+clients.zip`.
+
+Dataset citation:
+
+Yeh, I-C. (2009). *Default of Credit Card Clients* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
 
 ## 9. Run the Project Locally
 
@@ -244,7 +264,7 @@ http://localhost:8501
 
 CREDISENSE is deployed using **Streamlit Community Cloud** and connected to its GitHub repository.
 
-| Configuration | Value |
+| **Configuration** | **Value** |
 |---|---|
 | Main File | `app.py` |
 | Python Version | 3.11 |
@@ -257,8 +277,8 @@ CREDISENSE is deployed using **Streamlit Community Cloud** and connected to its 
 
 The deployed application was tested using sample customer profiles.
 
-| Test Case | Predicted Probability | Risk Category | Prediction |
-|---|---:|---|---|
+| **Test Case** | **Predicted Probability** | **Risk Category** | **Prediction** |
+|---|---|---|---|
 | High-risk sample | 92.88% | High Risk | Class 1 – Default |
 | Second sample | 29.12% | Medium Risk | Class 0 – No Default |
 
