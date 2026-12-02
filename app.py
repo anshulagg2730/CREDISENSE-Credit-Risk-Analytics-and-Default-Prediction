@@ -67,9 +67,25 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label{background:#fffff
 .footer small{display:block;color:#b7c8e0;margin-top:9px}
 div.stButton>button{border:0;border-radius:10px;background:linear-gradient(100deg,#1765c8,#11a9bd);color:white;font-weight:700}
 div[data-testid="stForm"]{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
-/* Compact in-app Help action positioned at the top-right of the workspace. */
-[data-testid="st-key-top_help_guide"] button{padding:6px 14px!important;min-height:34px!important;border:1px solid #cfe0f3!important;border-radius:9px!important;background:#eaf3ff!important;color:#1765c8!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
-[data-testid="st-key-top_help_guide"] button:hover{background:#dcecff!important;border-color:#9fc5ef!important}
+/* Compact Help control aligned on the same top row as Streamlit's toolbar. */
+.st-key-top_help_toolbar{
+    position:fixed!important;top:.22rem!important;right:2.55rem!important;
+    z-index:1000000!important;width:50px!important;min-width:50px!important;
+    margin:0!important;padding:0!important;
+}
+.st-key-top_help_toolbar [data-testid="stButton"]{width:50px!important;margin:0!important;padding:0!important}
+.st-key-top_help_toolbar button{
+    width:50px!important;min-width:50px!important;min-height:27px!important;height:27px!important;
+    padding:2px 4px!important;border:1px solid #cfe0f3!important;border-radius:8px!important;
+    background:#eaf3ff!important;color:#1765c8!important;font-size:11px!important;
+    font-weight:700!important;box-shadow:none!important;white-space:nowrap!important;
+}
+.st-key-top_help_toolbar button:hover{background:#dcecff!important;border-color:#9fc5ef!important}
+@media(max-width:700px){
+    .st-key-top_help_toolbar{right:2.45rem!important;top:.2rem!important;width:43px!important;min-width:43px!important}
+    .st-key-top_help_toolbar [data-testid="stButton"],.st-key-top_help_toolbar button{width:43px!important;min-width:43px!important}
+    .st-key-top_help_toolbar button{font-size:10px!important}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -314,10 +330,9 @@ with st.sidebar:
     st.caption(tr("Empowering Smarter Financial Futures."))
     st.caption("Python · CatBoost · Streamlit")
 
-# A custom in-app Help button sits near the native Share / Star / menu toolbar.
-# Streamlit does not allow inserting custom controls inside its native toolbar itself.
-help_spacer, help_action = st.columns([10, 1.35])
-with help_action:
+# Compact Help action visually aligned with the native Share / Star / menu row.
+# It is a normal app control; Streamlit's native toolbar remains untouched.
+with st.container(key="top_help_toolbar"):
     st.button("❔ Help", key="top_help_guide", on_click=navigate_to,
               args=("Help & User Guide",), use_container_width=True)
 
