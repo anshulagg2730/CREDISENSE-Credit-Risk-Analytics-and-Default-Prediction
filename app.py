@@ -67,6 +67,9 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label{background:#fffff
 .footer small{display:block;color:#b7c8e0;margin-top:9px}
 div.stButton>button{border:0;border-radius:10px;background:linear-gradient(100deg,#1765c8,#11a9bd);color:white;font-weight:700}
 div[data-testid="stForm"]{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+/* Compact in-app Help action positioned at the top-right of the workspace. */
+[data-testid="st-key-top_help_guide"] button{padding:6px 14px!important;min-height:34px!important;border:1px solid #cfe0f3!important;border-radius:9px!important;background:#eaf3ff!important;color:#1765c8!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
+[data-testid="st-key-top_help_guide"] button:hover{background:#dcecff!important;border-color:#9fc5ef!important}
 </style>
 """, unsafe_allow_html=True)
 
@@ -160,9 +163,17 @@ def build_risk_report_pdf(customer_data, probability, prediction, risk, threshol
 
 
 def navigate_to(target_page):
-    # Streamlit callbacks run before the script reruns, so the radio state
-    # can safely be updated here.
-    st.session_state["page_nav"] = target_page
+    # The Help action is a top-right in-app control, not a sidebar workspace item.
+    if target_page == "Help & User Guide":
+        st.session_state["show_help_guide"] = True
+    else:
+        st.session_state["show_help_guide"] = False
+        st.session_state["page_nav"] = target_page
+
+
+def clear_help_mode():
+    # Selecting a workspace item in the sidebar returns to that workspace page.
+    st.session_state["show_help_guide"] = False
 
 
 TRANSLATIONS = {
@@ -297,11 +308,21 @@ with st.sidebar:
     language = st.selectbox("Language / भाषा", ["English", "हिन्दी"], key="language")
     st.caption(tr("Credit Card Default Risk Prediction"))
     st.markdown("---")
-    pages = ["Overview", "Customer Assessment", "Model Insights", "Feature Intelligence", "Help & User Guide"]
-    page = st.radio(tr("WORKSPACE"), pages, format_func=lambda value: tr(value), key="page_nav")
+    pages = ["Overview", "Customer Assessment", "Model Insights", "Feature Intelligence"]
+    page = st.radio(tr("WORKSPACE"), pages, format_func=lambda value: tr(value), key="page_nav", on_change=clear_help_mode)
     st.markdown("---")
     st.caption(tr("Empowering Smarter Financial Futures."))
     st.caption("Python · CatBoost · Streamlit")
+
+# A custom in-app Help button sits near the native Share / Star / menu toolbar.
+# Streamlit does not allow inserting custom controls inside its native toolbar itself.
+help_spacer, help_action = st.columns([10, 1.35])
+with help_action:
+    st.button("❔ Help", key="top_help_guide", on_click=navigate_to,
+              args=("Help & User Guide",), use_container_width=True)
+
+if st.session_state.get("show_help_guide", False):
+    page = "Help & User Guide"
 
 # Persistent in-page navigation: every inner page gets a clear way home.
 if page != "Overview":
@@ -338,9 +359,6 @@ if page == "Overview":
         st.markdown(f'<div class="tile">⚡<h4>Prediction Engine</h4><p>{tr("The saved CatBoost pipeline is loaded and ready to evaluate customer inputs.")}</p></div>', unsafe_allow_html=True)
         st.button(tr("Go to Customer Assessment →"), key="go_prediction", use_container_width=True,
                   on_click=navigate_to, args=("Customer Assessment",))
-    st.markdown(f'<div class="tile" style="margin-top:16px">❔<h4>{tr("Help & User Guide")}</h4><p>{tr("A quick guide to using the application.")}</p></div>', unsafe_allow_html=True)
-    st.button(tr("Open Help & User Guide →"), key="go_help_guide", use_container_width=True,
-              on_click=navigate_to, args=("Help & User Guide",))
     st.info(tr("Decision-support demonstration: predictions are model estimates and should not be the sole basis for lending decisions."))
 
 elif page == "Customer Assessment":
