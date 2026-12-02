@@ -252,6 +252,24 @@ TRANSLATIONS = {
     "⬇️ Download feature importance (CSV)": "⬇️ फीचर इम्पोर्टेंस डाउनलोड करें (CSV)",
     "Credit Card Default Risk Prediction": "क्रेडिट कार्ड डिफॉल्ट जोखिम पूर्वानुमान",
     "Powered by Python · CatBoost · Streamlit": "Python · CatBoost · Streamlit द्वारा संचालित",
+    "Help & User Guide": "सहायता और उपयोगकर्ता गाइड",
+    "Learn how to use CREDISENSE and understand its results.": "CREDISENSE का उपयोग करना और इसके परिणाम समझना सीखें।",
+    "CREDISENSE User Guide": "CREDISENSE उपयोगकर्ता गाइड",
+    "A quick guide to customer assessment, model results and reports.": "ग्राहक मूल्यांकन, मॉडल परिणाम और रिपोर्ट के लिए एक आसान गाइड।",
+    "1. Assess a customer": "1. ग्राहक का मूल्यांकन करें",
+    "Open Customer Assessment and enter the customer's credit limit, profile, repayment status, bills and previous payments. Then select Calculate customer risk.": "ग्राहक मूल्यांकन खोलें और क्रेडिट सीमा, प्रोफ़ाइल, भुगतान स्थिति, बिल और पिछले भुगतान दर्ज करें। फिर ग्राहक जोखिम की गणना करें चुनें।",
+    "2. Understand the result": "2. परिणाम समझें",
+    "Default probability is the model-estimated probability for class 1. The predicted class uses the saved decision threshold of 0.62: probability at or above 0.62 is class 1 (Default); below 0.62 is class 0 (No Default).": "डिफॉल्ट संभावना क्लास 1 के लिए मॉडल का अनुमान है। अनुमानित क्लास 0.62 की निर्धारित निर्णय सीमा पर आधारित है: 0.62 या उससे अधिक संभावना क्लास 1 (डिफॉल्ट) है; इससे कम क्लास 0 (डिफॉल्ट नहीं) है।",
+    "Risk bands are separate from the binary prediction threshold:": "जोखिम स्तर, बाइनरी पूर्वानुमान सीमा से अलग हैं:",
+    "LOW: below 20% · MEDIUM: 20% to below 35% · HIGH: 35% or above.": "कम: 20% से कम · मध्यम: 20% से 35% से कम · उच्च: 35% या अधिक।",
+    "3. Download a report": "3. रिपोर्ट डाउनलोड करें",
+    "After a successful assessment, use Download Risk Report (PDF) to save a summary of the prediction, probability, risk category, threshold and customer input summary.": "सफल मूल्यांकन के बाद Download Risk Report (PDF) चुनकर पूर्वानुमान, संभावना, जोखिम श्रेणी, निर्णय सीमा और ग्राहक इनपुट का सारांश डाउनलोड करें।",
+    "4. Explore model information": "4. मॉडल की जानकारी देखें",
+    "Model Insights shows the saved model comparison and threshold evaluation. Feature Intelligence shows the saved CatBoost feature-importance analysis.": "मॉडल जानकारी में सहेजी गई मॉडल तुलना और निर्णय सीमा मूल्यांकन दिखता है। फीचर विश्लेषण में CatBoost का सहेजा गया फीचर इम्पोर्टेंस विश्लेषण दिखता है।",
+    "Important note": "महत्वपूर्ण सूचना",
+    "CREDISENSE is a machine-learning decision-support demonstration. Predictions are estimates and should not be the sole basis for lending decisions. The app uses the saved model; it does not retrain the model during assessment.": "CREDISENSE एक मशीन-लर्निंग निर्णय-सहायता डेमो है। पूर्वानुमान अनुमान हैं और ऋण निर्णय केवल इनके आधार पर नहीं लेने चाहिए। ऐप सहेजे गए मॉडल का उपयोग करता है; मूल्यांकन के दौरान मॉडल को दोबारा प्रशिक्षित नहीं करता।",
+    "Open Help & User Guide →": "सहायता और उपयोगकर्ता गाइड खोलें →",
+    "A quick guide to using the application.": "ऐप का उपयोग करने के लिए एक आसान गाइड।",
 }
 def tr(text):
     if st.session_state.get("language", "English") == "हिन्दी":
@@ -279,7 +297,7 @@ with st.sidebar:
     language = st.selectbox("Language / भाषा", ["English", "हिन्दी"], key="language")
     st.caption(tr("Credit Card Default Risk Prediction"))
     st.markdown("---")
-    pages = ["Overview", "Customer Assessment", "Model Insights", "Feature Intelligence"]
+    pages = ["Overview", "Customer Assessment", "Model Insights", "Feature Intelligence", "Help & User Guide"]
     page = st.radio(tr("WORKSPACE"), pages, format_func=lambda value: tr(value), key="page_nav")
     st.markdown("---")
     st.caption(tr("Empowering Smarter Financial Futures."))
@@ -320,6 +338,9 @@ if page == "Overview":
         st.markdown(f'<div class="tile">⚡<h4>Prediction Engine</h4><p>{tr("The saved CatBoost pipeline is loaded and ready to evaluate customer inputs.")}</p></div>', unsafe_allow_html=True)
         st.button(tr("Go to Customer Assessment →"), key="go_prediction", use_container_width=True,
                   on_click=navigate_to, args=("Customer Assessment",))
+    st.markdown(f'<div class="tile" style="margin-top:16px">❔<h4>{tr("Help & User Guide")}</h4><p>{tr("A quick guide to using the application.")}</p></div>', unsafe_allow_html=True)
+    st.button(tr("Open Help & User Guide →"), key="go_help_guide", use_container_width=True,
+              on_click=navigate_to, args=("Help & User Guide",))
     st.info(tr("Decision-support demonstration: predictions are model estimates and should not be the sole basis for lending decisions."))
 
 elif page == "Customer Assessment":
@@ -452,5 +473,21 @@ elif page == "Feature Intelligence":
             with st.expander(tr("View complete feature-importance table")):
                 st.dataframe(importance,use_container_width=True,hide_index=True)
             st.download_button(tr("⬇️ Download feature importance (CSV)"),importance.to_csv(index=False).encode("utf-8"),"credisense_feature_importance.csv","text/csv")
+
+elif page == "Help & User Guide":
+    hero(tr("CREDISENSE User Guide"), tr("Help & User Guide"), tr("Learn how to use CREDISENSE and understand its results."))
+    st.markdown(f'<div class="section">{tr("A quick guide to customer assessment, model results and reports.")}</div>', unsafe_allow_html=True)
+    with st.expander(tr("1. Assess a customer"), expanded=True):
+        st.write(tr("Open Customer Assessment and enter the customer's credit limit, profile, repayment status, bills and previous payments. Then select Calculate customer risk."))
+    with st.expander(tr("2. Understand the result")):
+        st.write(tr("Default probability is the model-estimated probability for class 1. The predicted class uses the saved decision threshold of 0.62: probability at or above 0.62 is class 1 (Default); below 0.62 is class 0 (No Default)."))
+        st.write(tr("Risk bands are separate from the binary prediction threshold:"))
+        st.info(tr("LOW: below 20% · MEDIUM: 20% to below 35% · HIGH: 35% or above."))
+    with st.expander(tr("3. Download a report")):
+        st.write(tr("After a successful assessment, use Download Risk Report (PDF) to save a summary of the prediction, probability, risk category, threshold and customer input summary."))
+    with st.expander(tr("4. Explore model information")):
+        st.write(tr("Model Insights shows the saved model comparison and threshold evaluation. Feature Intelligence shows the saved CatBoost feature-importance analysis."))
+    st.warning(tr("Important note"))
+    st.write(tr("CREDISENSE is a machine-learning decision-support demonstration. Predictions are estimates and should not be the sole basis for lending decisions. The app uses the saved model; it does not retrain the model during assessment."))
 
 st.markdown(f'<div class="footer"><strong>CREDISENSE</strong><div style="font-size:14px;margin-top:7px;color:#dce7fa">{tr("Credit Card Default Risk Prediction")}</div><div style="font-size:13px;margin-top:10px;font-weight:700">{tr("Empowering Smarter Financial Futures.")}</div><small>Powered by Python · CatBoost · Streamlit</small></div>', unsafe_allow_html=True)
