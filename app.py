@@ -15,113 +15,8 @@ FEATURES = [
     "BILL_AMT1", "BILL_AMT2", "BILL_AMT3", "BILL_AMT4", "BILL_AMT5", "BILL_AMT6",
     "PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "PAY_AMT4", "PAY_AMT5", "PAY_AMT6",
     "AVG_BILL_AMT", "AVG_PAYMENT_AMT", "TOTAL_BILL_AMT", "TOTAL_PAYMENT_AMT",
-
     "PAYMENT_TO_BILL_RATIO", "MAX_REPAYMENT_STATUS", "MONTHS_WITH_DELAY",
 ]
-
-# Optional Hindi interface. This only translates visible UI text; model inputs,
-# feature names, preprocessing, threshold and prediction logic remain unchanged.
-HI_TEXT = {
-    "CREDIT RISK ANALYTICS PLATFORM": "क्रेडिट जोखिम विश्लेषण प्लेटफ़ॉर्म",
-    "Understand risk. Make smarter decisions.": "जोखिम समझें। बेहतर निर्णय लें।",
-    "A machine-learning powered workspace to assess credit card default risk, explore model performance and understand the signals behind predictions.": "क्रेडिट कार्ड डिफ़ॉल्ट जोखिम का आकलन करने, मॉडल प्रदर्शन समझने और भविष्यवाणियों के संकेत जानने के लिए मशीन लर्निंग आधारित प्लेटफ़ॉर्म।",
-    "Selected model": "चुना गया मॉडल", "Trained classification pipeline": "प्रशिक्षित वर्गीकरण मॉडल",
-    "Decision threshold": "निर्णय सीमा", "Saved configuration": "सहेजी गई सेटिंग",
-    "Input variables": "इनपुट फ़ीचर्स", "Original + engineered features": "मूल और तैयार किए गए फ़ीचर्स",
-    "Prediction type": "भविष्यवाणी का प्रकार", "Default / No default": "डिफ़ॉल्ट / नॉन-डिफ़ॉल्ट",
-    "Explore your workspace": "अपने कार्यक्षेत्र को देखें",
-    "Customer Assessment": "ग्राहक मूल्यांकन", "Model Insights": "मॉडल विश्लेषण",
-    "Feature Intelligence": "फ़ीचर विश्लेषण", "Prediction Engine": "भविष्यवाणी इंजन",
-    "Enter customer details, repayment history and account amounts to generate a risk assessment.": "जोखिम आकलन के लिए ग्राहक की जानकारी, भुगतान इतिहास और खाते की राशि दर्ज करें।",
-    "Review the saved model comparison and threshold evaluation results.": "मॉडल तुलना और निर्णय सीमा के परिणाम देखें।",
-    "Explore feature importance values from the trained model.": "प्रशिक्षित मॉडल के महत्वपूर्ण फ़ीचर्स देखें।",
-    "The saved CatBoost pipeline is loaded and ready to evaluate customer inputs.": "CatBoost मॉडल लोड है और ग्राहक जानकारी का आकलन करने के लिए तैयार है।",
-    "Open Customer Assessment →": "ग्राहक मूल्यांकन खोलें →", "Open Model Insights →": "मॉडल विश्लेषण खोलें →",
-    "Open Feature Intelligence →": "फ़ीचर विश्लेषण खोलें →", "Go to Customer Assessment →": "ग्राहक मूल्यांकन पर जाएँ →",
-    "Decision-support demonstration: predictions are model estimates and should not be the sole basis for lending decisions.": "यह निर्णय-सहायता हेतु प्रदर्शन है। भविष्यवाणियाँ मॉडल के अनुमान हैं; ऋण संबंधी निर्णय केवल इनके आधार पर न लें।",
-    "← Back to Overview": "← मुख्य पृष्ठ पर लौटें",
-    "INDIVIDUAL CUSTOMER WORKFLOW": "व्यक्तिगत ग्राहक प्रक्रिया",
-    "Customer risk assessment": "ग्राहक जोखिम आकलन",
-    "Enter the customer profile, repayment history and account amounts. The saved model pipeline calculates the prediction.": "ग्राहक की जानकारी, भुगतान इतिहास और खाते की राशि दर्ज करें। सहेजा गया मॉडल जोखिम का अनुमान लगाएगा।",
-    "01 · Customer profile": "01 · ग्राहक की जानकारी", "Credit limit (LIMIT_BAL)": "क्रेडिट सीमा (LIMIT_BAL)",
-    "Sex": "लिंग", "Male (1)": "पुरुष (1)", "Female (2)": "महिला (2)",
-    "Education": "शिक्षा", "Marriage": "वैवाहिक स्थिति", "Age": "आयु",
-    "02 · Repayment status": "02 · भुगतान स्थिति", "03 · Billing amounts": "03 · बिल राशि",
-    "04 · Previous payments": "04 · पिछले भुगतान", "⚡  Calculate customer risk": "⚡  ग्राहक जोखिम का आकलन करें",
-    "Assessment result": "आकलन का परिणाम", "CUSTOMER RISK CATEGORY": "ग्राहक जोखिम श्रेणी",
-    "LOW": "कम", "MEDIUM": "मध्यम", "HIGH": "उच्च", "RISK": "जोखिम",
-    "Estimated default probability": "डिफ़ॉल्ट होने की अनुमानित संभावना",
-    "Default probability": "डिफ़ॉल्ट संभावना", "Model probability for class 1": "क्लास 1 की मॉडल संभावना",
-    "Predicted class": "अनुमानित क्लास", "1 = Default · 0 = No default": "1 = डिफ़ॉल्ट · 0 = नॉन-डिफ़ॉल्ट",
-    "Classification rule: class 1 when probability ≥ {threshold:.2f}; otherwise class 0.": "वर्गीकरण नियम: संभावना ≥ {threshold:.2f} होने पर क्लास 1, अन्यथा क्लास 0।",
-    "The model classifies this input as default at the configured threshold.": "निर्धारित सीमा के अनुसार मॉडल इस ग्राहक को डिफ़ॉल्ट श्रेणी में रखता है।",
-    "The model classifies this input as non-default at the configured threshold.": "निर्धारित सीमा के अनुसार मॉडल इस ग्राहक को नॉन-डिफ़ॉल्ट श्रेणी में रखता है।",
-    "⬇️ Download assessment data (CSV)": "⬇️ आकलन डेटा डाउनलोड करें (CSV)",
-    "MODEL PERFORMANCE WORKSPACE": "मॉडल प्रदर्शन कार्यक्षेत्र", "Model insights": "मॉडल विश्लेषण",
-    "Explore the saved model comparison and threshold evaluation results from your project analysis.": "अपने प्रोजेक्ट के मॉडल तुलना और निर्णय सीमा के परिणाम देखें।",
-    "Model comparison": "मॉडल तुलना", "Compare models using": "इस मापदंड से मॉडल की तुलना करें",
-    "Threshold evaluation": "निर्णय सीमा मूल्यांकन",
-    "advanced_model_comparison.csv was not found or contains no rows.": "advanced_model_comparison.csv फ़ाइल नहीं मिली या उसमें डेटा नहीं है।",
-    "optimized_threshold_comparison.csv was not found or contains no rows.": "optimized_threshold_comparison.csv फ़ाइल नहीं मिली या उसमें डेटा नहीं है।",
-    "Selected threshold is read from catboost_config.json: {threshold:.2f}. This app does not retrain the model.": "चुनी गई निर्णय सीमा catboost_config.json से ली गई है: {threshold:.2f}। यह ऐप मॉडल को दोबारा प्रशिक्षित नहीं करता।",
-    "MODEL EXPLAINABILITY WORKSPACE": "मॉडल व्याख्या कार्यक्षेत्र", "Feature intelligence": "फ़ीचर विश्लेषण",
-    "Explore the saved feature-importance analysis to understand which variables contributed most to the trained model.": "फ़ीचर महत्व विश्लेषण से जानें कि किन variables का मॉडल के अनुमान में अधिक योगदान है।",
-    "catboost_feature_importance.csv was not found or contains no rows.": "catboost_feature_importance.csv फ़ाइल नहीं मिली या उसमें डेटा नहीं है।",
-    "The feature-importance CSV must contain Feature and Importance columns.": "फ़ीचर महत्व CSV में Feature और Importance कॉलम होने चाहिए।",
-    "Number of features to display": "दिखाए जाने वाले फ़ीचर्स की संख्या", "Available features": "उपलब्ध फ़ीचर्स",
-    "Saved CatBoost importance file": "सहेजी गई CatBoost फ़ाइल", "Top feature": "सबसे महत्वपूर्ण फ़ीचर",
-    "View complete feature-importance table": "फ़ीचर महत्व की पूरी तालिका देखें",
-    "⬇️ Download feature importance (CSV)": "⬇️ फ़ीचर महत्व डाउनलोड करें (CSV)",
-    "Credit Card Default Risk Prediction": "क्रेडिट कार्ड डिफ़ॉल्ट जोखिम अनुमान",
-    "Empowering Smarter Financial Futures.": "बेहतर वित्तीय निर्णयों की ओर।",
-    "Powered by Python · CatBoost · Streamlit": "Python · CatBoost · Streamlit द्वारा संचालित",
-    "WORKSPACE": "कार्य क्षेत्र", "Language / भाषा": "भाषा / Language",
-    "Overview": "मुख्य पृष्ठ", "CATBOOST MODEL LOADED": "CATBOOST मॉडल लोड है",
-    "QUICK ACTIONS": "त्वरित विकल्प", "Model Performance": "मॉडल प्रदर्शन",
-    "Project Documentation": "प्रोजेक्ट दस्तावेज़", "Share App Link": "ऐप लिंक साझा करें",
-    "About & Future Roadmap": "परिचय और भविष्य की योजना",
-    "CREDISENSE is a credit-risk decision-support demonstration powered by a saved CatBoost pipeline.": "CREDISENSE, सहेजे गए CatBoost मॉडल पर आधारित क्रेडिट जोखिम निर्णय-सहायता प्लेटफ़ॉर्म है।",
-    "Planned enhancements": "आगामी सुधार", "Batch customer assessment": "एक साथ कई ग्राहकों का मूल्यांकन",
-    "Downloadable PDF reports": "डाउनलोड करने योग्य PDF रिपोर्ट", "Explainable AI insights": "Explainable AI विश्लेषण",
-}
-
-def tx(value):
-    if not isinstance(value, str) or st.session_state.get("ui_language", "English") != "हिन्दी":
-        return value
-    # Translate both complete labels and phrases embedded in HTML/f-strings.
-    for english in sorted(HI_TEXT, key=len, reverse=True):
-        value = value.replace(english, HI_TEXT[english])
-    return value
-
-# Translate user-facing Streamlit labels/messages without changing data/model code.
-for _method in ("markdown", "caption", "info", "warning", "success", "error",
-                "button", "form_submit_button", "download_button", "number_input",
-                "selectbox", "slider", "expander"):
-    _original = getattr(st, _method)
-    def _make_translator(original):
-        def _translated(*args, **kwargs):
-            args = tuple(tx(v) if isinstance(v, str) else v for v in args)
-            kwargs = {k: (tx(v) if isinstance(v, str) else v) for k, v in kwargs.items()}
-            return original(*args, **kwargs)
-        return _translated
-    setattr(st, _method, _make_translator(_original))
-
-_original_radio = st.radio
-def _translated_radio(label, options, *args, **kwargs):
-    if label == "WORKSPACE":
-        # Keep original option values in session state; only display Hindi labels.
-        kwargs["format_func"] = tx
-    return _original_radio(tx(label), options, *args, **kwargs)
-st.radio = _translated_radio
-
-# Translate labels returned by format_func (e.g. Male/Female) while preserving values.
-_original_selectbox = st.selectbox
-def _translated_selectbox(label, options, *args, **kwargs):
-    if "format_func" in kwargs and kwargs["format_func"] is not None:
-        original_format = kwargs["format_func"]
-        kwargs["format_func"] = lambda value: tx(original_format(value))
-    return _original_selectbox(tx(label), options, *args, **kwargs)
-st.selectbox = _translated_selectbox
 
 st.markdown("""
 <style>
@@ -163,84 +58,6 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label{background:#fffff
 .footer small{display:block;color:#b7c8e0;margin-top:9px}
 div.stButton>button{border:0;border-radius:10px;background:linear-gradient(100deg,#1765c8,#11a9bd);color:white;font-weight:700}
 div[data-testid="stForm"]{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
-
-/* Restore CREDISENSE's original light-blue / white control palette. */
-.stApp, [data-testid="stAppViewContainer"]{color:#14233d!important}
-[data-testid="stWidgetLabel"] p,
-.stSelectbox label, .stNumberInput label, .stSlider label,
-.stRadio label, .stTextInput label{color:#536783!important;font-weight:600!important}
-[data-baseweb="select"] > div{
-    background:#ffffff!important;color:#142642!important;
-    border:1px solid #d8e4f2!important;border-radius:10px!important;
-    box-shadow:0 2px 8px #1730530a!important;
-}
-[data-baseweb="select"] input{color:#142642!important}
-[data-baseweb="select"] span{color:#142642!important}
-[data-baseweb="popover"] [role="listbox"]{
-    background:#ffffff!important;border:1px solid #d8e4f2!important;
-    box-shadow:0 10px 28px #17305320!important;
-}
-[data-baseweb="popover"] [role="option"]{color:#142642!important;background:#ffffff!important}
-[data-baseweb="popover"] [role="option"]:hover{background:#eaf5ff!important}
-[data-baseweb="input"] > div, [data-baseweb="input"] input,
-.stNumberInput input, .stTextInput input{
-    background:#ffffff!important;color:#142642!important;
-    border-color:#d8e4f2!important;border-radius:10px!important;
-}
-[data-testid="stForm"] [data-baseweb="select"] > div,
-[data-testid="stForm"] [data-baseweb="input"] > div{
-    background:#ffffff!important;color:#142642!important;
-}
-[data-testid="stSidebar"] [data-baseweb="select"] > div{
-    background:#f5faff!important;border:1px solid #8bcfe0!important;
-    color:#142642!important;box-shadow:0 3px 12px #00152d22!important;
-}
-[data-testid="stSidebar"] [data-baseweb="select"] span,
-[data-testid="stSidebar"] [data-baseweb="select"] input{color:#142642!important}
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{color:#d8e9fb!important}
-[data-testid="stSlider"] [role="slider"]{background:#16a6c1!important;border-color:#16a6c1!important}
-[data-testid="stProgressBar"] > div > div{background:linear-gradient(90deg,#1765c8,#24c6dc)!important}
-
-/* Force the original light CREDISENSE controls, including BaseWeb inner layers. */
-div[data-baseweb="select"] > div,
-div[data-baseweb="select"] > div > div,
-div[data-baseweb="input"] > div,
-div[data-baseweb="input"] > div > div,
-div[data-baseweb="textarea"] > div{
-    background:#ffffff!important;
-    color:#142642!important;
-    border-color:#cddded!important;
-    border-radius:10px!important;
-}
-div[data-baseweb="select"] [data-testid="stMarkdownContainer"],
-div[data-baseweb="select"] span,
-div[data-baseweb="input"] input,
-div[data-baseweb="textarea"] textarea{
-    color:#142642!important;
-    -webkit-text-fill-color:#142642!important;
-}
-[data-testid="stSidebar"] div[data-baseweb="select"] > div,
-[data-testid="stSidebar"] div[data-baseweb="select"] > div > div{
-    background:#f5faff!important;
-    color:#142642!important;
-    border-color:#8bcfe0!important;
-}
-[data-testid="stSidebar"] div[data-baseweb="select"] span,
-[data-testid="stSidebar"] div[data-baseweb="select"] input{
-    color:#142642!important;
-    -webkit-text-fill-color:#142642!important;
-}
-[data-baseweb="popover"] [role="option"]{color:#142642!important;background:#ffffff!important}
-[data-baseweb="popover"] [role="option"]:hover{background:#eaf5ff!important}
-
-/* Streamlit Cloud toolbar is platform-owned. Keep its three-dot menu only;
-   provide CREDISENSE-specific actions inside the app sidebar instead. */
-header [data-testid="stToolbar"] [data-testid="stToolbarActions"] > div:not(:last-child){display:none!important}
-header [data-testid="stToolbar"] button[title*="GitHub"],
-header [data-testid="stToolbar"] button[aria-label*="GitHub"],
-header [data-testid="stToolbar"] button[title*="Edit"],
-header [data-testid="stToolbar"] button[aria-label*="Edit"]{display:none!important}
-.quick-action-note{font-size:11px;color:#a9bdd8;line-height:1.45;margin-top:4px}
 </style>
 """, unsafe_allow_html=True)
 
@@ -281,32 +98,12 @@ except Exception as exc:
 
 with st.sidebar:
     st.markdown('<div class="brand">CREDISENSE</div><div class="brand-sub">CREDIT RISK INTELLIGENCE</div><div class="status">● &nbsp; CATBOOST MODEL LOADED</div>', unsafe_allow_html=True)
-    st.selectbox("Language / भाषा", ["English", "हिन्दी"], key="ui_language")
     st.caption("Credit Card Default Risk Prediction")
     st.markdown("---")
     page = st.radio("WORKSPACE", ["Overview", "Customer Assessment", "Model Insights", "Feature Intelligence"], key="page_nav")
     st.markdown("---")
     st.caption("Empowering Smarter Financial Futures.")
     st.caption("Python · CatBoost · Streamlit")
-    st.markdown("---")
-    st.markdown(f"**{tx('QUICK ACTIONS')}**")
-    st.button(
-        tx("Model Performance"), key="quick_model_performance", use_container_width=True,
-        on_click=navigate_to, args=("Model Insights",)
-    )
-    st.link_button(
-        tx("Project Documentation"),
-        "https://github.com/anshulagg2730/CREDISENSE-Credit-Risk-Analytics-and-Default-Prediction#readme",
-        use_container_width=True
-    )
-    with st.expander(tx("Share App Link")):
-        st.code("https://credisense-credit-risk.streamlit.app/", language=None)
-    with st.expander(tx("About & Future Roadmap")):
-        st.caption(tx("CREDISENSE is a credit-risk decision-support demonstration powered by a saved CatBoost pipeline."))
-        st.markdown("**" + tx("Planned enhancements") + "**")
-        st.caption("• " + tx("Batch customer assessment"))
-        st.caption("• " + tx("Downloadable PDF reports"))
-        st.caption("• " + tx("Explainable AI insights"))
 
 # Persistent in-page navigation: every inner page gets a clear way home.
 if page != "Overview":
