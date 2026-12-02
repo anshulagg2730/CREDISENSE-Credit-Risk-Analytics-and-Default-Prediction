@@ -157,6 +157,43 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label{background:#fffff
 .footer small{display:block;color:#b7c8e0;margin-top:9px}
 div.stButton>button{border:0;border-radius:10px;background:linear-gradient(100deg,#1765c8,#11a9bd);color:white;font-weight:700}
 div[data-testid="stForm"]{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+
+/* Restore CREDISENSE's original light-blue / white control palette. */
+.stApp, [data-testid="stAppViewContainer"]{color:#14233d!important}
+[data-testid="stWidgetLabel"] p,
+.stSelectbox label, .stNumberInput label, .stSlider label,
+.stRadio label, .stTextInput label{color:#536783!important;font-weight:600!important}
+[data-baseweb="select"] > div{
+    background:#ffffff!important;color:#142642!important;
+    border:1px solid #d8e4f2!important;border-radius:10px!important;
+    box-shadow:0 2px 8px #1730530a!important;
+}
+[data-baseweb="select"] input{color:#142642!important}
+[data-baseweb="select"] span{color:#142642!important}
+[data-baseweb="popover"] [role="listbox"]{
+    background:#ffffff!important;border:1px solid #d8e4f2!important;
+    box-shadow:0 10px 28px #17305320!important;
+}
+[data-baseweb="popover"] [role="option"]{color:#142642!important;background:#ffffff!important}
+[data-baseweb="popover"] [role="option"]:hover{background:#eaf5ff!important}
+[data-baseweb="input"] > div, [data-baseweb="input"] input,
+.stNumberInput input, .stTextInput input{
+    background:#ffffff!important;color:#142642!important;
+    border-color:#d8e4f2!important;border-radius:10px!important;
+}
+[data-testid="stForm"] [data-baseweb="select"] > div,
+[data-testid="stForm"] [data-baseweb="input"] > div{
+    background:#ffffff!important;color:#142642!important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] > div{
+    background:#f5faff!important;border:1px solid #8bcfe0!important;
+    color:#142642!important;box-shadow:0 3px 12px #00152d22!important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] span,
+[data-testid="stSidebar"] [data-baseweb="select"] input{color:#142642!important}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{color:#d8e9fb!important}
+[data-testid="stSlider"] [role="slider"]{background:#16a6c1!important;border-color:#16a6c1!important}
+[data-testid="stProgressBar"] > div > div{background:linear-gradient(90deg,#1765c8,#24c6dc)!important}
 </style>
 """, unsafe_allow_html=True)
 
