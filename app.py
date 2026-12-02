@@ -26,12 +26,15 @@ html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
 .stApp{background:linear-gradient(180deg,#f7faff,#f1f6fc);color:#14233d}
 [data-testid="stHeader"]{height:3rem;min-height:3rem;background:transparent}
 [data-testid="stToolbar"]{visibility:visible}
-[data-testid="stToolbar"] button[aria-label*="Edit"],
-[data-testid="stToolbar"] button[title*="Edit"],
-[data-testid="stToolbar"] button[aria-label*="GitHub"],
-[data-testid="stToolbar"] button[title*="GitHub"],
-[data-testid="stToolbar"] button[aria-label*="source"],
-[data-testid="stToolbar"] button[title*="source"]{display:none!important}
+/* Hide only Streamlit's owner-only edit/source controls where exposed. */
+[data-testid="stToolbar"] [aria-label*="edit" i],
+[data-testid="stToolbar"] [title*="edit" i],
+[data-testid="stToolbar"] [data-testid*="edit" i],
+[data-testid="stToolbar"] a[href*="/edit"],
+[data-testid="stToolbar"] [aria-label*="GitHub" i],
+[data-testid="stToolbar"] [title*="GitHub" i],
+[data-testid="stToolbar"] [aria-label*="source" i],
+[data-testid="stToolbar"] [title*="source" i]{display:none!important}
 [data-testid="stSidebarCollapsedControl"]{
     display:flex!important;visibility:visible!important;opacity:1!important;
     pointer-events:auto!important;z-index:999999!important;
